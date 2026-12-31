@@ -4,7 +4,7 @@
 <style id="gate-css">body{margin:0;min-height:100vh;display:grid;place-items:center;background:#cdd9e2;font:14px/1.6 Pretendard,"Malgun Gothic",sans-serif;color:#17303a}form{background:#fff;border:1px solid #b9c7cf;border-radius:8px;padding:20px;width:min(320px,calc(100vw - 32px));box-sizing:border-box}label{display:block;font-weight:700;margin-bottom:8px}input,button{box-sizing:border-box;width:100%;font:inherit;padding:10px;border-radius:6px}input{border:1px solid #8fa3ad;font-size:16px}button{margin-top:10px;border:0;background:#006b5e;color:#fff;font-weight:700;cursor:pointer}button:disabled{background:#6d8a86}#m{min-height:22px;margin-top:8px;word-break:keep-all}</style></head>
 <body><form id="gate"><label for="pw">비밀번호를 넣으세요</label><input id="pw" type="password" autocomplete="off" autofocus required><button id="go">모형 열기</button><div id="m" role="status"></div></form>
 <script type="module">
-const SALT = "rzVZyHc2+eRd6r0+VvOK3A==", ITER = 3000000, V = "my9wx9hx", $ = id => document.getElementById(id), T = new TextEncoder();
+const SALT = "VDGR5ALCa29c4y/9HmZwrg==", ITER = 3000000, V = "myayezsu", $ = id => document.getElementById(id), T = new TextEncoder();
 const load = async (n, key) => { const r = await fetch("./d/" + n + "?" + V); if (!r.ok) throw new Error("파일을 받지 못했습니다. 새로고침해 주세요"); const b = new Uint8Array(await r.arrayBuffer());
   const z = await crypto.subtle.decrypt({ name: "AES-GCM", iv: b.subarray(0, 12), additionalData: T.encode(n) }, key, b.subarray(12)); return new Response(new Blob([z]).stream().pipeThrough(new DecompressionStream("gzip"))).arrayBuffer(); };
 $("gate").onsubmit = async e => { e.preventDefault(); const m = $("m"), go = $("go"); go.disabled = true; m.textContent = "확인하는 중 (몇 초 걸립니다)";
